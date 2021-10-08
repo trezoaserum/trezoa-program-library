@@ -9,4 +9,4 @@ cluster = "mainnet"
 wallet = "~/.config/solana/id.json"
 
 [programs.mainnet]
-spl_governance = "GoVEr6xcF9QGrRFJC4kt9wiCdNqZzrG7KWdrm7viDnpa"
+spl_governance = "AVoAYTs36yB5izAaBkxRG67wL1AMwG3vo41hKtUSb8is"
