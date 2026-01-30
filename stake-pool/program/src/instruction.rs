@@ -35,7 +35,7 @@ pub enum PreferredValidatorType {
 pub enum DepositType {
     /// Sets the stake deposit authority
     Stake,
-    /// Sets the SOL deposit authority
+    /// Sets the TRZ deposit authority
     Sol,
 }
 
@@ -80,7 +80,7 @@ pub enum StakePoolInstruction {
     ///   (Staker only) Adds stake account delegated to validator to the pool's
     ///   list of managed validators.
     ///
-    ///   The stake account will have the rent-exempt amount plus 1 SOL.
+    ///   The stake account will have the rent-exempt amount plus 1 TRZ.
     ///
     ///   0. `[w]` Stake pool
     ///   1. `[s]` Staker
@@ -99,7 +99,7 @@ pub enum StakePoolInstruction {
 
     ///   (Staker only) Removes validator from the pool
     ///
-    ///   Only succeeds if the validator stake account has the minimum of 1 SOL
+    ///   Only succeeds if the validator stake account has the minimum of 1 TRZ
     ///   plus the rent-exempt amount.
     ///
     ///   0. `[w]` Stake pool
@@ -109,7 +109,7 @@ pub enum StakePoolInstruction {
     ///   4. `[w]` Validator stake list storage account
     ///   5. `[w]` Stake account to remove from the pool
     ///   6. `[]` Transient stake account, to check that that we're not trying to activate
-    ///   7. `[w]` Destination stake account, to receive the minimum SOL from the validator stake account. Must be
+    ///   7. `[w]` Destination stake account, to receive the minimum TRZ from the validator stake account. Must be
     ///   8. `[]` Sysvar clock
     ///   9. `[]` Stake program id,
     RemoveValidatorFromPool,
@@ -154,7 +154,7 @@ pub enum StakePoolInstruction {
     /// will do the work of merging once it's ready.
     ///
     /// This instruction only succeeds if the transient stake account does not exist.
-    /// The minimum amount to move is rent-exemption plus 1 SOL in order to avoid
+    /// The minimum amount to move is rent-exemption plus 1 TRZ in order to avoid
     /// issues on credits observed when merging active stakes later.
     ///
     ///  0. `[]` Stake pool
@@ -188,7 +188,7 @@ pub enum StakePoolInstruction {
     /// stake pool
     ///
     /// In order to avoid users abusing the stake pool as a free conversion
-    /// between SOL staked on different validators, the staker can force all
+    /// between TRZ staked on different validators, the staker can force all
     /// deposits and/or withdraws to go to one chosen account, or unset that account.
     ///
     /// 0. `[w]` Stake pool
@@ -274,9 +274,9 @@ pub enum StakePoolInstruction {
 
     ///   Withdraw the token from the pool at the current ratio.
     ///
-    ///   Succeeds if the stake account has enough SOL to cover the desired amount
+    ///   Succeeds if the stake account has enough TRZ to cover the desired amount
     ///   of pool tokens, and if the withdrawal keeps the total staked amount
-    ///   above the minimum of rent-exempt amount + 1 SOL.
+    ///   above the minimum of rent-exempt amount + 1 TRZ.
     ///
     ///   A validator stake account can be withdrawn from freely, and the reserve
     ///   can only be drawn from if there is no active stake left, where all
@@ -324,11 +324,11 @@ pub enum StakePoolInstruction {
     ///  2. '[]` New staker pubkey
     SetStaker,
 
-    ///   Deposit SOL directly into the pool's reserve account. The output is a "pool" token
+    ///   Deposit TRZ directly into the pool's reserve account. The output is a "pool" token
     ///   representing ownership into the pool. Inputs are converted to the current ratio.
     ///
     ///   0. `[w]` Stake pool
-    ///   1. `[s]/[]` Stake pool sol deposit authority.
+    ///   1. `[s]/[]` Stake pool trz deposit authority.
     ///   2. `[]` Stake pool withdraw authority
     ///   3. `[w]` Reserve stake account, to withdraw rent exempt reserve
     ///   4. `[s]` Account providing the lamports to be deposited into the pool
@@ -341,7 +341,7 @@ pub enum StakePoolInstruction {
     ///   11. `[]` Pool token program id,
     DepositSol(u64),
 
-    ///  (Manager only) Update SOL deposit authority
+    ///  (Manager only) Update TRZ deposit authority
     ///
     ///  0. `[w]` StakePool
     ///  1. `[s]` Manager
@@ -968,7 +968,7 @@ pub fn deposit_stake_with_authority(
     ]
 }
 
-/// Creates instructions required to deposit SOL directly into a stake pool.
+/// Creates instructions required to deposit TRZ directly into a stake pool.
 pub fn deposit_sol(
     program_id: &Pubkey,
     stake_pool: &Pubkey,
@@ -1004,7 +1004,7 @@ pub fn deposit_sol(
     }]
 }
 
-/// Creates instructions required to deposit SOL directly into a stake pool.
+/// Creates instructions required to deposit TRZ directly into a stake pool.
 /// The difference with `deposit_sol()` is that a deposit
 /// authority must sign this instruction, which is required for private pools.
 /// `require_deposit_authority` should be false only if

@@ -1,4 +1,4 @@
-//! General purpose SPL token utility functions
+//! General purpose TPL token utility functions
 
 use arrayref::array_ref;
 use solana_program::{
@@ -13,14 +13,14 @@ use solana_program::{
     rent::Rent,
     system_instruction,
 };
-use spl_token::{
+use tpl_token::{
     instruction::set_authority,
     state::{Account, Mint},
 };
 
 use crate::{error::GovernanceError, tools::pack::unpack_coption_pubkey};
 
-/// Creates and initializes SPL token account with PDA using the provided PDA seeds
+/// Creates and initializes TPL token account with PDA using the provided PDA seeds
 #[allow(clippy::too_many_arguments)]
 pub fn create_spl_token_account_signed<'a>(
     payer_info: &AccountInfo<'a>,
@@ -37,9 +37,9 @@ pub fn create_spl_token_account_signed<'a>(
     let create_account_instruction = system_instruction::create_account(
         payer_info.key,
         token_account_info.key,
-        1.max(rent.minimum_balance(spl_token::state::Account::get_packed_len())),
-        spl_token::state::Account::get_packed_len() as u64,
-        &spl_token::id(),
+        1.max(rent.minimum_balance(tpl_token::state::Account::get_packed_len())),
+        tpl_token::state::Account::get_packed_len() as u64,
+        &tpl_token::id(),
     );
 
     let (account_address, bump_seed) =
@@ -47,7 +47,7 @@ pub fn create_spl_token_account_signed<'a>(
 
     if account_address != *token_account_info.key {
         msg!(
-            "Create SPL Token Account with PDA: {:?} was requested while PDA: {:?} was expected",
+            "Create TPL Token Account with PDA: {:?} was requested while PDA: {:?} was expected",
             token_account_info.key,
             account_address
         );
@@ -68,8 +68,8 @@ pub fn create_spl_token_account_signed<'a>(
         &[&signers_seeds[..]],
     )?;
 
-    let initialize_account_instruction = spl_token::instruction::initialize_account(
-        &spl_token::id(),
+    let initialize_account_instruction = tpl_token::instruction::initialize_account(
+        &tpl_token::id(),
         token_account_info.key,
         token_mint_info.key,
         token_account_owner_info.key,
@@ -90,7 +90,7 @@ pub fn create_spl_token_account_signed<'a>(
     Ok(())
 }
 
-/// Transfers SPL Tokens
+/// Transfers TPL Tokens
 pub fn transfer_spl_tokens<'a>(
     source_info: &AccountInfo<'a>,
     destination_info: &AccountInfo<'a>,
@@ -98,8 +98,8 @@ pub fn transfer_spl_tokens<'a>(
     amount: u64,
     spl_token_info: &AccountInfo<'a>,
 ) -> ProgramResult {
-    let transfer_instruction = spl_token::instruction::transfer(
-        &spl_token::id(),
+    let transfer_instruction = tpl_token::instruction::transfer(
+        &tpl_token::id(),
         source_info.key,
         destination_info.key,
         authority_info.key,
@@ -121,7 +121,7 @@ pub fn transfer_spl_tokens<'a>(
     Ok(())
 }
 
-/// Transfers SPL Tokens from a token account owned by the provided PDA authority with seeds
+/// Transfers TPL Tokens from a token account owned by the provided PDA authority with seeds
 pub fn transfer_spl_tokens_signed<'a>(
     source_info: &AccountInfo<'a>,
     destination_info: &AccountInfo<'a>,
@@ -135,15 +135,15 @@ pub fn transfer_spl_tokens_signed<'a>(
 
     if authority_address != *authority_info.key {
         msg!(
-                "Transfer SPL Token with Authority PDA: {:?} was requested while PDA: {:?} was expected",
+                "Transfer TPL Token with Authority PDA: {:?} was requested while PDA: {:?} was expected",
                 authority_info.key,
                 authority_address
             );
         return Err(ProgramError::InvalidSeeds);
     }
 
-    let transfer_instruction = spl_token::instruction::transfer(
-        &spl_token::id(),
+    let transfer_instruction = tpl_token::instruction::transfer(
+        &tpl_token::id(),
         source_info.key,
         destination_info.key,
         authority_info.key,
@@ -170,13 +170,13 @@ pub fn transfer_spl_tokens_signed<'a>(
     Ok(())
 }
 
-/// Asserts the given account_info represents a valid SPL Token account which is initialized and belongs to spl_token program
+/// Asserts the given account_info represents a valid TPL Token account which is initialized and belongs to tpl_token program
 pub fn assert_is_valid_spl_token_account(account_info: &AccountInfo) -> Result<(), ProgramError> {
     if account_info.data_is_empty() {
         return Err(GovernanceError::SplTokenAccountDoesNotExist.into());
     }
 
-    if account_info.owner != &spl_token::id() {
+    if account_info.owner != &tpl_token::id() {
         return Err(GovernanceError::SplTokenAccountWithInvalidOwner.into());
     }
 
@@ -195,13 +195,13 @@ pub fn assert_is_valid_spl_token_account(account_info: &AccountInfo) -> Result<(
     Ok(())
 }
 
-/// Asserts the given mint_info represents a valid SPL Token Mint account  which is initialized and belongs to spl_token program
+/// Asserts the given mint_info represents a valid TPL Token Mint account  which is initialized and belongs to tpl_token program
 pub fn assert_is_valid_spl_token_mint(mint_info: &AccountInfo) -> Result<(), ProgramError> {
     if mint_info.data_is_empty() {
         return Err(GovernanceError::SplTokenMintDoesNotExist.into());
     }
 
-    if mint_info.owner != &spl_token::id() {
+    if mint_info.owner != &tpl_token::id() {
         return Err(GovernanceError::SplTokenMintWithInvalidOwner.into());
     }
 
@@ -306,10 +306,10 @@ pub fn set_spl_token_mint_authority<'a>(
     spl_token_info: &AccountInfo<'a>,
 ) -> Result<(), ProgramError> {
     let set_authority_ix = set_authority(
-        &spl_token::id(),
+        &tpl_token::id(),
         mint_info.key,
         Some(new_mint_authority),
-        spl_token::instruction::AuthorityType::MintTokens,
+        tpl_token::instruction::AuthorityType::MintTokens,
         mint_authority.key,
         &[],
     )?;
@@ -352,10 +352,10 @@ pub fn set_spl_token_owner<'a>(
     spl_token_info: &AccountInfo<'a>,
 ) -> Result<(), ProgramError> {
     let set_authority_ix = set_authority(
-        &spl_token::id(),
+        &tpl_token::id(),
         token_info.key,
         Some(new_token_owner),
-        spl_token::instruction::AuthorityType::AccountOwner,
+        tpl_token::instruction::AuthorityType::AccountOwner,
         token_owner.key,
         &[],
     )?;

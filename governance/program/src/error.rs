@@ -196,7 +196,7 @@ pub enum GovernanceError {
     #[error("Mint has no authority")]
     MintHasNoAuthority,
 
-    /// ---- SPL Token Tools Errors ----
+    /// ---- TPL Token Tools Errors ----
 
     /// Invalid Token account owner
     #[error("Invalid Token account owner")]

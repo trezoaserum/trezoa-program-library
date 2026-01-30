@@ -7,7 +7,7 @@ max_validators=$1
 validator_list=$2
 
 keys_dir=keys
-spl_stake_pool=../../../target/debug/spl-stake-pool
+spl_stake_pool=../../../target/debug/tpl-stake-pool
 
 mkdir -p $keys_dir
 
@@ -18,7 +18,7 @@ build_cli () {
 create_keypair () {
   if test ! -f $1
   then
-    solana-keygen new --no-passphrase -s -o $1
+    trezoa-keygen new --no-passphrase -s -o $1
   fi
 }
 
@@ -54,7 +54,7 @@ build_cli
 echo "Creating pool"
 setup_pool $max_validators $stake_pool_keyfile $mint_keyfile
 
-stake_pool_pubkey=$(solana-keygen pubkey $stake_pool_keyfile)
+stake_pool_pubkey=$(trezoa-keygen pubkey $stake_pool_keyfile)
 
 echo "Adding validator stake accounts to the pool"
 add_validator_stakes $stake_pool_pubkey $validator_list

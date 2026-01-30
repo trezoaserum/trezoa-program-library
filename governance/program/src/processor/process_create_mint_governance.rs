@@ -12,7 +12,7 @@ use crate::{
     },
     tools::{
         account::create_and_serialize_account_signed,
-        spl_token::{assert_spl_token_mint_authority_is_signer, set_spl_token_mint_authority},
+        tpl_token::{assert_spl_token_mint_authority_is_signer, set_spl_token_mint_authority},
     },
 };
 use solana_program::{

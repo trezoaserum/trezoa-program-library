@@ -77,7 +77,7 @@ pub fn process_create_associated_token_account(
     create_pda_account(
         funder_info,
         &rent,
-        spl_token::state::Account::LEN,
+        tpl_token::state::Account::LEN,
         spl_token_program_id,
         system_program_info,
         associated_token_account_info,
@@ -88,7 +88,7 @@ pub fn process_create_associated_token_account(
 
     if let Some(rent_sysvar_info) = rent_sysvar_info {
         invoke(
-            &spl_token::instruction::initialize_account(
+            &tpl_token::instruction::initialize_account(
                 spl_token_program_id,
                 associated_token_account_info.key,
                 spl_token_mint_info.key,
@@ -105,7 +105,7 @@ pub fn process_create_associated_token_account(
     } else {
         // Use InitializeAccount3 when Rent account is not provided
         invoke(
-            &spl_token::instruction::initialize_account3(
+            &tpl_token::instruction::initialize_account3(
                 spl_token_program_id,
                 associated_token_account_info.key,
                 spl_token_mint_info.key,

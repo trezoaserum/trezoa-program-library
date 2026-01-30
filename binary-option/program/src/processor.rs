@@ -20,7 +20,7 @@ use solana_program::{
     program_pack::Pack,
     pubkey::Pubkey,
 };
-use spl_token::{
+use tpl_token::{
     instruction::AuthorityType,
     state::{Account, Mint},
 };
@@ -122,7 +122,7 @@ pub fn process_initialize_binary_option(
         rent_info,
     )?;
 
-    assert_keys_equal(*token_program_info.key, spl_token::id())?;
+    assert_keys_equal(*token_program_info.key, tpl_token::id())?;
 
     // Transfer ownership of the escrow accounts to a PDA
     let (authority_key, _) = Pubkey::find_program_address(
@@ -240,10 +240,10 @@ pub fn process_trade(
     if binary_option.settled {
         return Err(BinaryOptionError::AlreadySettled.into());
     }
-    assert_keys_equal(*token_program_info.key, spl_token::id())?;
+    assert_keys_equal(*token_program_info.key, tpl_token::id())?;
     assert_keys_unequal(*buyer_info.key, *seller_info.key)?;
-    assert_keys_equal(*long_token_mint_info.owner, spl_token::id())?;
-    assert_keys_equal(*short_token_mint_info.owner, spl_token::id())?;
+    assert_keys_equal(*long_token_mint_info.owner, tpl_token::id())?;
+    assert_keys_equal(*short_token_mint_info.owner, tpl_token::id())?;
     assert_keys_equal(buyer_long_token_account.owner, *buyer_info.key)?;
     assert_keys_equal(buyer_short_token_account.owner, *buyer_info.key)?;
     assert_keys_equal(seller_long_token_account.owner, *seller_info.key)?;
@@ -651,8 +651,8 @@ pub fn process_collect(program_id: &Pubkey, accounts: &[AccountInfo]) -> Program
     if !binary_option.settled {
         return Err(BinaryOptionError::BetNotSettled.into());
     }
-    assert_owned_by(long_token_mint_info, &spl_token::id())?;
-    assert_owned_by(short_token_mint_info, &spl_token::id())?;
+    assert_owned_by(long_token_mint_info, &tpl_token::id())?;
+    assert_owned_by(short_token_mint_info, &tpl_token::id())?;
     assert_keys_equal(collector_long_token_account.owner, *collector_info.key)?;
     assert_keys_equal(collector_short_token_account.owner, *collector_info.key)?;
     assert_keys_equal(collector_account.owner, *collector_info.key)?;

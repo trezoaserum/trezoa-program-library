@@ -27,7 +27,7 @@ pub struct TokenOwnerRecord {
     /// Governing Token Mint the TokenOwnerRecord holds deposit for
     pub governing_token_mint: Pubkey,
 
-    /// The owner (either single or multisig) of the deposited governing SPL Tokens
+    /// The owner (either single or multisig) of the deposited governing TPL Tokens
     /// This is who can authorize a withdrawal of the tokens
     pub governing_token_owner: Pubkey,
 

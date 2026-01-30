@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Patches the SPL crates for developing against a local solana monorepo
+# Patches the TPL crates for developing against a local trezoa monorepo
 #
 
 solana_dir=$1
 if [[ -z $solana_dir ]]; then
-  echo "Usage: $0 <path-to-solana-monorepo>"
+  echo "Usage: $0 <path-to-trezoa-monorepo>"
   exit 1
 fi
 
@@ -15,7 +15,7 @@ workspace_crates=(
 )
 
 if [[ ! -r "$solana_dir"/scripts/read-cargo-variable.sh ]]; then
-  echo "$solana_dir is not a path to the solana monorepo"
+  echo "$solana_dir is not a path to the trezoa monorepo"
   exit 1
 fi
 
@@ -35,27 +35,27 @@ for crate in "${workspace_crates[@]}"; do
   else
     cat >> "$crate" <<PATCH
 [patch.crates-io]
-solana-account-decoder = {path = "$solana_dir/account-decoder" }
-solana-banks-client = { path = "$solana_dir/banks-client"}
-solana-banks-server = { path = "$solana_dir/banks-server"}
-solana-bpf-loader-program = { path = "$solana_dir/programs/bpf_loader" }
-solana-clap-utils = {path = "$solana_dir/clap-utils" }
-solana-cli-config = {path = "$solana_dir/cli-config" }
-solana-cli-output = {path = "$solana_dir/cli-output" }
-solana-client = { path = "$solana_dir/client"}
-solana-core = { path = "$solana_dir/core"}
-solana-logger = {path = "$solana_dir/logger" }
-solana-notifier = { path = "$solana_dir/notifier" }
-solana-remote-wallet = {path = "$solana_dir/remote-wallet" }
-solana-program = { path = "$solana_dir/sdk/program" }
-solana-program-test = { path = "$solana_dir/program-test" }
-solana-runtime = { path = "$solana_dir/runtime" }
-solana-sdk = { path = "$solana_dir/sdk" }
-solana-stake-program = { path = "$solana_dir/programs/stake" }
-solana-transaction-status = { path = "$solana_dir/transaction-status" }
-solana-vote-program = { path = "$solana_dir/programs/vote" }
+trezoa-account-decoder = {path = "$solana_dir/account-decoder" }
+trezoa-banks-client = { path = "$solana_dir/banks-client"}
+trezoa-banks-server = { path = "$solana_dir/banks-server"}
+trezoa-bpf-loader-program = { path = "$solana_dir/programs/bpf_loader" }
+trezoa-clap-utils = {path = "$solana_dir/clap-utils" }
+trezoa-cli-config = {path = "$solana_dir/cli-config" }
+trezoa-cli-output = {path = "$solana_dir/cli-output" }
+trezoa-client = { path = "$solana_dir/client"}
+trezoa-core = { path = "$solana_dir/core"}
+trezoa-logger = {path = "$solana_dir/logger" }
+trezoa-notifier = { path = "$solana_dir/notifier" }
+trezoa-remote-wallet = {path = "$solana_dir/remote-wallet" }
+trezoa-program = { path = "$solana_dir/sdk/program" }
+trezoa-program-test = { path = "$solana_dir/program-test" }
+trezoa-runtime = { path = "$solana_dir/runtime" }
+trezoa-sdk = { path = "$solana_dir/sdk" }
+trezoa-stake-program = { path = "$solana_dir/programs/stake" }
+trezoa-transaction-status = { path = "$solana_dir/transaction-status" }
+trezoa-vote-program = { path = "$solana_dir/programs/vote" }
 PATCH
   fi
 done
 
-./update-solana-dependencies.sh "$solana_ver"
+./update-trezoa-dependencies.sh "$solana_ver"

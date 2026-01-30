@@ -71,7 +71,7 @@ async fn test_success() {
             borrow_amount: BORROW_AMOUNT,
             liquidity_amount: SOL_RESERVE_LIQUIDITY_LAMPORTS,
             liquidity_mint_decimals: 9,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             config: reserve_config,
             slots_elapsed: 1, // elapsed from 1; clock.slot = 2
             ..AddReserveArgs::default()

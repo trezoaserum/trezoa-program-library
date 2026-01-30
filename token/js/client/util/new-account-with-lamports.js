@@ -1,6 +1,6 @@
 // @flow
 
-import {Keypair, Connection, Signer} from '@solana/web3.js';
+import {Keypair, Connection, Signer} from '@trezoa/web3.js';
 
 import {sleep} from './sleep';
 

@@ -772,7 +772,7 @@ async fn success_with_hijacked_transient_account() {
                 &stake_pool_accounts.reserve_stake.pubkey(),
                 &stake_pool_accounts.pool_fee_account.pubkey(),
                 &stake_pool_accounts.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
             ),
             instruction::cleanup_removed_validator_entries(
                 &id(),

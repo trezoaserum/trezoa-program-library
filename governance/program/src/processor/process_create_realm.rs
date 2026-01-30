@@ -18,7 +18,7 @@ use crate::{
         },
     },
     tools::{
-        account::create_and_serialize_account_signed, spl_token::create_spl_token_account_signed,
+        account::create_and_serialize_account_signed, tpl_token::create_spl_token_account_signed,
     },
 };
 

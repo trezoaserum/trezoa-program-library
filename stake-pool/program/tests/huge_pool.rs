@@ -29,7 +29,7 @@ use {
         state::{AccountType, Fee, StakePool, StakeStatus, ValidatorList, ValidatorStakeInfo},
         MAX_VALIDATORS_TO_UPDATE, MINIMUM_ACTIVE_STAKE,
     },
-    spl_token::state::{Account as SplAccount, AccountState as SplAccountState, Mint},
+    tpl_token::state::{Account as SplAccount, AccountState as SplAccountState, Mint},
 };
 
 const HUGE_POOL_SIZE: u32 = 3_950;
@@ -69,7 +69,7 @@ async fn setup(
         reserve_stake: stake_pool_accounts.reserve_stake.pubkey(),
         pool_mint: stake_pool_accounts.pool_mint.pubkey(),
         manager_fee_account: stake_pool_accounts.pool_fee_account.pubkey(),
-        token_program_id: spl_token::id(),
+        token_program_id: tpl_token::id(),
         total_stake_lamports: 0,
         pool_token_supply: 0,
         last_update_epoch: 0,
@@ -231,7 +231,7 @@ async fn setup(
     let stake_pool_mint = Account::create(
         ACCOUNT_RENT_EXEMPTION,
         mint_vec,
-        spl_token::id(),
+        tpl_token::id(),
         false,
         Epoch::default(),
     );
@@ -252,7 +252,7 @@ async fn setup(
     let fee_account = Account::create(
         ACCOUNT_RENT_EXEMPTION,
         fee_account_vec,
-        spl_token::id(),
+        tpl_token::id(),
         false,
         Epoch::default(),
     );
@@ -356,7 +356,7 @@ async fn update() {
             &stake_pool_accounts.reserve_stake.pubkey(),
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
         )],
         Some(&context.payer.pubkey()),
         &[&context.payer],

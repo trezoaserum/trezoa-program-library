@@ -13,7 +13,7 @@ use spl_token_swap::{
     state::SwapVersion,
 };
 
-use spl_token::instruction::approve;
+use tpl_token::instruction::approve;
 
 use solana_program::{bpf_loader, entrypoint::ProgramResult, pubkey::Pubkey, system_program};
 
@@ -56,7 +56,7 @@ impl NativeTokenSwap {
             &spl_token_swap::id(),
         );
         let mut authority_account = create_program_account(authority_key);
-        let mut token_program_account = create_program_account(spl_token::id());
+        let mut token_program_account = create_program_account(tpl_token::id());
 
         let mut pool_mint_account = native_token::create_mint(&authority_account.key);
         let mut pool_token_account =
@@ -78,7 +78,7 @@ impl NativeTokenSwap {
 
         let init_instruction = instruction::initialize(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &swap_account.key,
             &authority_account.key,
             &token_a_account.key,
@@ -171,7 +171,7 @@ impl NativeTokenSwap {
         .unwrap();
         let swap_instruction = instruction::swap(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &self.swap_account.key,
             &self.authority_account.key,
             &user_transfer_account.key,
@@ -232,7 +232,7 @@ impl NativeTokenSwap {
 
         let swap_instruction = instruction::swap(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &self.swap_account.key,
             &self.authority_account.key,
             &user_transfer_account.key,
@@ -318,7 +318,7 @@ impl NativeTokenSwap {
 
         let deposit_instruction = instruction::deposit_all_token_types(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &self.swap_account.key,
             &self.authority_account.key,
             &user_transfer_account.key,
@@ -384,7 +384,7 @@ impl NativeTokenSwap {
 
         let withdraw_instruction = instruction::withdraw_all_token_types(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &self.swap_account.key,
             &self.authority_account.key,
             &user_transfer_account.key,
@@ -451,7 +451,7 @@ impl NativeTokenSwap {
 
         let deposit_instruction = instruction::deposit_single_token_type_exact_amount_in(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &self.swap_account.key,
             &self.authority_account.key,
             &user_transfer_account.key,
@@ -514,7 +514,7 @@ impl NativeTokenSwap {
 
         let withdraw_instruction = instruction::withdraw_single_token_type_exact_amount_out(
             &spl_token_swap::id(),
-            &spl_token::id(),
+            &tpl_token::id(),
             &self.swap_account.key,
             &self.authority_account.key,
             &user_transfer_account.key,

@@ -40,9 +40,9 @@ pub fn get_token_account(
     rpc_client: &RpcClient,
     token_account_address: &Pubkey,
     expected_token_mint: &Pubkey,
-) -> Result<spl_token::state::Account, Error> {
+) -> Result<tpl_token::state::Account, Error> {
     let account_data = rpc_client.get_account_data(token_account_address)?;
-    let token_account = spl_token::state::Account::unpack_from_slice(account_data.as_slice())
+    let token_account = tpl_token::state::Account::unpack_from_slice(account_data.as_slice())
         .map_err(|err| format!("Invalid token account {}: {}", token_account_address, err))?;
 
     if token_account.mint != *expected_token_mint {
@@ -59,9 +59,9 @@ pub fn get_token_account(
 pub fn get_token_mint(
     rpc_client: &RpcClient,
     token_mint_address: &Pubkey,
-) -> Result<spl_token::state::Mint, Error> {
+) -> Result<tpl_token::state::Mint, Error> {
     let account_data = rpc_client.get_account_data(token_mint_address)?;
-    let token_mint = spl_token::state::Mint::unpack_from_slice(account_data.as_slice())
+    let token_mint = tpl_token::state::Mint::unpack_from_slice(account_data.as_slice())
         .map_err(|err| format!("Invalid token mint {}: {}", token_mint_address, err))?;
 
     Ok(token_mint)
@@ -84,7 +84,7 @@ pub(crate) fn get_stake_accounts_by_withdraw_authority(
     rpc_client
         .get_program_accounts_with_config(
             &stake_program::id(),
-            #[allow(clippy::needless_update)] // TODO: Remove after updating to solana >=1.6.10
+            #[allow(clippy::needless_update)] // TODO: Remove after updating to trezoa >=1.6.10
             RpcProgramAccountsConfig {
                 filters: Some(vec![RpcFilterType::Memcmp(Memcmp {
                     offset: 44, // 44 is Withdrawer authority offset in stake account stake

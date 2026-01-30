@@ -1,6 +1,6 @@
 # Brave THEMIS
 
-An implementation of Brave's THEMIS research project. This project contains
+An implementation of Brave's THEMIS research trezoa. This trezoa contains
 two privacy-oriented smart contracts, the Policy Smart Contract (PSC) and
 the Fund Smart Contract (FSC). Together, the two contracts allow users to
 be compensated for engaging with ad publishers. The users do not expose
@@ -30,11 +30,11 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 ```
 
-Install the Solana command-line tools:
+Install the Trezoa command-line tools:
 
 ```bash
-curl -sSf https://raw.githubusercontent.com/solana-labs/solana/v1.4.2/install/solana-install-init.sh | sh -s - v1.4.2
-export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"
+curl -sSf https://raw.githubusercontent.com/trezoa-team/trezoa/v1.4.2/install/trezoa-install-init.sh | sh -s - v1.4.2
+export PATH="$HOME/.local/share/trezoa/install/active_release/bin:$PATH"
 ```
 
 ### Build the TPS example app
@@ -42,8 +42,8 @@ export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"
 Clone this git repo:
 
 ```bash
-git clone https://github.com/solana-labs/solana-program-library.git
-cd solana-program-library
+git clone https://github.com/trezoa-team/trezoa-program-library.git
+cd trezoa-program-library
 ```
 
 Build the demo client:
@@ -53,19 +53,19 @@ cd themis/client_ristretto
 cargo build --example tps
 ```
 
-### Configure the default Solana wallet
+### Configure the default Trezoa wallet
 
 Point to the testnet cluster (default is mainnet-beta):
 
 ```bash
-solana config set --url http://api.testnet.solana.com
+trezoa config set --url http://api.testnet.trezoa.com
 ```
 
-Create a keypair and airdrop it some SOL:
+Create a keypair and airdrop it some TRZ:
 
 ```bash
-solana-keygen new --no-passphrase
-solana airdrop 10
+trezoa-keygen new --no-passphrase
+trezoa airdrop 10
 ```
 
 ### Run the TPS example app

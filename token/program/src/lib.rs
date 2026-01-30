@@ -1,7 +1,7 @@
 #![deny(missing_docs)]
 #![cfg_attr(not(test), forbid(unsafe_code))]
 
-//! An ERC20-like Token program for the Solana blockchain
+//! An ERC20-like Token program for the Trezoa blockchain
 
 pub mod error;
 pub mod instruction;
@@ -29,7 +29,7 @@ pub fn amount_to_ui_amount(amount: u64, decimals: u8) -> f64 {
 
 solana_program::declare_id!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 
-/// Checks that the supplied program ID is the correct one for SPL-token
+/// Checks that the supplied program ID is the correct one for TPL-token
 pub fn check_program_account(spl_token_program_id: &Pubkey) -> ProgramResult {
     if spl_token_program_id != &id() {
         return Err(ProgramError::IncorrectProgramId);

@@ -27,7 +27,7 @@ pub(crate) fn get_associated_token_address_and_bump_seed(
         wallet_address,
         spl_token_mint_address,
         program_id,
-        &spl_token::id(),
+        &tpl_token::id(),
     )
 }
 
@@ -64,7 +64,7 @@ fn get_associated_token_address_and_bump_seed_internal(
 ///   2. `[]` Wallet address for the new associated token account
 ///   3. `[]` The token mint for the new associated token account
 ///   4. `[]` System program
-///   5. `[]` SPL Token program
+///   5. `[]` TPL Token program
 ///   6. `[]` Rent sysvar
 ///
 // TODO: Uncomment after 1.0.4 is released

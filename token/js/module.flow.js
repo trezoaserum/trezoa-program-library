@@ -1,5 +1,5 @@
 /**
- * Flow Library definition for spl-token
+ * Flow Library definition for tpl-token
  *
  * This file is manually maintained
  */
@@ -7,10 +7,10 @@
 import BN from 'bn.js'; // eslint-disable-line
 import {Buffer} from 'buffer';
 import {Layout} from 'buffer-layout';
-import {Connection, PublicKey, TransactionInstruction} from '@solana/web3.js';
-import type {Signer, TransactionSignature} from '@solana/web3.js';
+import {Connection, PublicKey, TransactionInstruction} from '@trezoa/web3.js';
+import type {Signer, TransactionSignature} from '@trezoa/web3.js';
 
-declare module '@solana/spl-token' {
+declare module '@trezoa/tpl-token' {
   declare export var TOKEN_PROGRAM_ID;
   declare export var ASSOCIATED_TOKEN_PROGRAM_ID;
   declare export class u64 extends BN {

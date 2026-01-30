@@ -1,4 +1,4 @@
-//! An implementation of Brave's THEMIS for the Solana blockchain
+//! An implementation of Brave's THEMIS for the Trezoa blockchain
 #![forbid(unsafe_code)]
 
 pub mod error;

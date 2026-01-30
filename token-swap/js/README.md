@@ -8,14 +8,14 @@ The Token-swap JavaScript library comprises:
 
 ## Getting Started
 
-First fetch the npm dependencies, including `@solana/web3.js`, by running:
+First fetch the npm dependencies, including `@trezoa/web3.js`, by running:
 ```sh
 $ npm install
 ```
 
 ### Select a Network
 
-The client connects to a local Solana cluster by default.
+The client connects to a local Trezoa cluster by default.
 
 To enable on-chain program logs, set the `RUST_LOG` environment variable:
 
@@ -23,19 +23,19 @@ To enable on-chain program logs, set the `RUST_LOG` environment variable:
 $ export RUST_LOG=solana_runtime::native_loader=trace,solana_runtime::system_instruction_processor=trace,solana_runtime::bank=debug,solana_bpf_loader=debug,solana_rbpf=debug
 ```
 
-To start a local Solana cluster run:
+To start a local Trezoa cluster run:
 ```bash
 $ npm run localnet:update
 $ npm run localnet:up
 ```
 
-Solana cluster logs are available with:
+Trezoa cluster logs are available with:
 ```bash
 $ npm run localnet:logs
 ```
 
 For more details on working with a local cluster, see the [full
-instructions](https://github.com/solana-labs/solana-web3.js#local-network).
+instructions](https://github.com/trezoa-team/trezoa-web3.js#local-network).
 
 ### Build the on-chain program
 
@@ -49,9 +49,9 @@ $ npm run build:program
 $ npm run start
 ```
 
-## Pointing to a public Solana cluster
+## Pointing to a public Trezoa cluster
 
-Solana maintains three public clusters:
+Trezoa maintains three public clusters:
 - `devnet` - Development cluster with airdrops enabled
 - `testnet` - Tour De Sol test cluster without airdrops enabled
 - `mainnet-beta` -  Main cluster

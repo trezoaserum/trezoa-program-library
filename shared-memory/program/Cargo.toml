@@ -1,9 +1,9 @@
 [package]
-name = "spl-shared-memory"
+name = "tpl-shared-memory"
 version = "2.0.6"
-description = "Solana Program Library Shared-memory"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Shared-memory"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 
@@ -12,11 +12,11 @@ test-bpf = []
 
 [dependencies]
 arrayref = "0.3.6"
-solana-program = "=1.7.11"
+trezoa-program = "=1.7.11"
 
 [dev-dependencies]
-solana-program-test = "=1.7.11"
-solana-sdk = "=1.7.11"
+trezoa-program-test = "=1.7.11"
+trezoa-sdk = "=1.7.11"
 
 [lib]
 crate-type = ["cdylib", "lib"]

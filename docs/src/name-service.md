@@ -2,10 +2,10 @@
 title: Name Service
 ---
 
-A SPL program for issuing and managing ownership of: domain names, Solana Pubkeys, URLs, Twitter handles, ipfs cid's etc..
+A TPL program for issuing and managing ownership of: domain names, Trezoa Pubkeys, URLs, Twitter handles, ipfs cid's etc..
 
 This program could be used for dns, pubkey etc lookups via a browser extension
-for example, the goal is to create an easy way to identify Solana public keys
+for example, the goal is to create an easy way to identify Trezoa public keys
 with various links.
 
 Broader use cases are also imaginable.
@@ -27,11 +27,11 @@ Remarks and use cases:
   Top-Level-Domain names. Names in this class can only be issued with the
   permission of the class keypair, ie the administrator, who can enforce that
   TLD names are of the type `".something"`. From then on one could create and
-  own the TLD `".sol"` and create a class of ".sol" sub-domains, administrating
-  the issuance of the `"something.sol"` sub-domains that way (by setting the
-  parent name to the address of the `".sol"` registry).
+  own the TLD `".trz"` and create a class of ".trz" sub-domains, administrating
+  the issuance of the `"something.trz"` sub-domains that way (by setting the
+  parent name to the address of the `".trz"` registry).
 
-An off-chain browser extension could then, similarly to DNS, parse the user SPL
+An off-chain browser extension could then, similarly to DNS, parse the user TPL
 name service URL input and descend the chain of names, verifying that the names
 exist with the correct parenthood, and finally use the data of the last child
 name (or also a combination of the parents data) in order to resolve this call

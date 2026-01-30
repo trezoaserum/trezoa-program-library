@@ -15,7 +15,7 @@ use crate::{
         realm::get_realm_data_for_governing_token_mint,
         token_owner_record::get_token_owner_record_data_for_proposal_owner,
     },
-    tools::spl_token::get_spl_token_mint_supply,
+    tools::tpl_token::get_spl_token_mint_supply,
 };
 
 use borsh::BorshSerialize;

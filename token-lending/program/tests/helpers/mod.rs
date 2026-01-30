@@ -12,7 +12,7 @@ use solana_sdk::{
     system_instruction::create_account,
     transaction::{Transaction, TransactionError},
 };
-use spl_token::{
+use tpl_token::{
     instruction::approve,
     state::{Account as Token, AccountState, Mint},
 };
@@ -105,7 +105,7 @@ pub fn add_lending_market(test: &mut ProgramTest) -> TestLendingMarket {
             bump_seed,
             owner: lending_market_owner.pubkey(),
             quote_currency: QUOTE_CURRENCY,
-            token_program_id: spl_token::id(),
+            token_program_id: tpl_token::id(),
             oracle_program_id,
         }),
         &spl_token_lending::id(),
@@ -247,7 +247,7 @@ pub fn add_reserve(
         slots_elapsed,
     } = args;
 
-    let is_native = if liquidity_mint_pubkey == spl_token::native_mint::id() {
+    let is_native = if liquidity_mint_pubkey == tpl_token::native_mint::id() {
         COption::Some(1)
     } else {
         COption::None
@@ -266,7 +266,7 @@ pub fn add_reserve(
             supply: collateral_amount,
             ..Mint::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
 
     let collateral_supply_pubkey = Pubkey::new_unique();
@@ -280,7 +280,7 @@ pub fn add_reserve(
             state: AccountState::Initialized,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
 
     let amount = if let COption::Some(rent_reserve) = is_native {
@@ -301,7 +301,7 @@ pub fn add_reserve(
             is_native,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
 
     let liquidity_fee_receiver_pubkey = Pubkey::new_unique();
@@ -315,7 +315,7 @@ pub fn add_reserve(
             state: AccountState::Initialized,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
 
     let liquidity_host_pubkey = Pubkey::new_unique();
@@ -329,7 +329,7 @@ pub fn add_reserve(
             state: AccountState::Initialized,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
 
     let reserve_keypair = Keypair::new();
@@ -388,7 +388,7 @@ pub fn add_reserve(
             is_native,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
     let user_collateral_pubkey = Pubkey::new_unique();
     test.add_packable_account(
@@ -401,7 +401,7 @@ pub fn add_reserve(
             state: AccountState::Initialized,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
 
     TestReserve {
@@ -441,7 +441,7 @@ pub fn add_account_for_program(
             is_native: COption::None,
             ..Token::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
     program_owned_token_account.pubkey()
 }
@@ -551,7 +551,7 @@ impl TestLendingMarket {
         let mut transaction = Transaction::new_with_payer(
             &[
                 approve(
-                    &spl_token::id(),
+                    &tpl_token::id(),
                     &reserve.user_liquidity_pubkey,
                     &user_transfer_authority.pubkey(),
                     &user_accounts_owner.pubkey(),
@@ -601,7 +601,7 @@ impl TestLendingMarket {
         let mut transaction = Transaction::new_with_payer(
             &[
                 approve(
-                    &spl_token::id(),
+                    &tpl_token::id(),
                     &repay_reserve.user_liquidity_pubkey,
                     &user_transfer_authority.pubkey(),
                     &user_accounts_owner.pubkey(),
@@ -740,7 +740,7 @@ impl TestReserve {
         let mut transaction = Transaction::new_with_payer(
             &[
                 approve(
-                    &spl_token::id(),
+                    &tpl_token::id(),
                     &user_liquidity_pubkey,
                     &user_transfer_authority_keypair.pubkey(),
                     &user_accounts_owner.pubkey(),
@@ -753,42 +753,42 @@ impl TestReserve {
                     &collateral_mint_keypair.pubkey(),
                     rent.minimum_balance(Mint::LEN),
                     Mint::LEN as u64,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 create_account(
                     &payer.pubkey(),
                     &collateral_supply_keypair.pubkey(),
                     rent.minimum_balance(Token::LEN),
                     Token::LEN as u64,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 create_account(
                     &payer.pubkey(),
                     &liquidity_supply_keypair.pubkey(),
                     rent.minimum_balance(Token::LEN),
                     Token::LEN as u64,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 create_account(
                     &payer.pubkey(),
                     &liquidity_fee_receiver_keypair.pubkey(),
                     rent.minimum_balance(Token::LEN),
                     Token::LEN as u64,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 create_account(
                     &payer.pubkey(),
                     &liquidity_host_keypair.pubkey(),
                     rent.minimum_balance(Token::LEN),
                     Token::LEN as u64,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 create_account(
                     &payer.pubkey(),
                     &user_collateral_token_keypair.pubkey(),
                     rent.minimum_balance(Token::LEN),
                     Token::LEN as u64,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 create_account(
                     &payer.pubkey(),
@@ -1052,7 +1052,7 @@ pub fn add_usdc_mint(test: &mut ProgramTest) -> TestMint {
             decimals,
             ..Mint::default()
         },
-        &spl_token::id(),
+        &tpl_token::id(),
     );
     TestMint {
         pubkey,
@@ -1072,7 +1072,7 @@ pub fn add_sol_oracle(test: &mut ProgramTest) -> TestOracle {
         test,
         Pubkey::from_str(SOL_PYTH_PRODUCT).unwrap(),
         Pubkey::from_str(SOL_PYTH_PRICE).unwrap(),
-        // Set SOL price to $20
+        // Set TRZ price to $20
         Decimal::from(20u64),
     )
 }
@@ -1198,10 +1198,10 @@ pub async fn create_token_account(
                 &token_pubkey,
                 lamports,
                 Token::LEN as u64,
-                &spl_token::id(),
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_account(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_account(
+                &tpl_token::id(),
                 &token_pubkey,
                 &mint_pubkey,
                 &authority_pubkey,
@@ -1228,8 +1228,8 @@ pub async fn mint_to(
     amount: u64,
 ) {
     let mut transaction = Transaction::new_with_payer(
-        &[spl_token::instruction::mint_to(
-            &spl_token::id(),
+        &[tpl_token::instruction::mint_to(
+            &tpl_token::id(),
             &mint_pubkey,
             &account_pubkey,
             &authority.pubkey(),
@@ -1249,7 +1249,7 @@ pub async fn mint_to(
 pub async fn get_token_balance(banks_client: &mut BanksClient, pubkey: Pubkey) -> u64 {
     let token: Account = banks_client.get_account(pubkey).await.unwrap().unwrap();
 
-    spl_token::state::Account::unpack(&token.data[..])
+    tpl_token::state::Account::unpack(&token.data[..])
         .unwrap()
         .amount
 }

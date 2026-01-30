@@ -239,15 +239,15 @@ class DocSearch {
     }
 
     static formatURL(hit) {
-        const { url, anchor } = hit;
+        const { url, trezoaanchor } = hit;
         if (url) {
             const containsAnchor = url.indexOf("#") !== -1;
             if (containsAnchor) return url;
-            else if (anchor) return `${hit.url}#${hit.anchor}`;
+            else if (trezoaanchor) return `${hit.url}#${hit.trezoaanchor}`;
             return url;
-        } else if (anchor) return `#${hit.anchor}`;
+        } else if (trezoaanchor) return `#${hit.trezoaanchor}`;
         /* eslint-disable */
-        console.warn("no anchor nor url for : ", JSON.stringify(hit));
+        console.warn("no trezoaanchor nor url for : ", JSON.stringify(hit));
         /* eslint-enable */
         return null;
     }

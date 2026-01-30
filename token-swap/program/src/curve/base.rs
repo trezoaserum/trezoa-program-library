@@ -119,7 +119,7 @@ impl SwapCurve {
         }
         // Get the trading fee incurred if *half* the source amount is swapped
         // for the other side. Reference at:
-        // https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BMath.sol#L117
+        // https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BMath.trz#L117
         let half_source_amount = std::cmp::max(1, source_amount.checked_div(2)?);
         let trade_fee = fees.trading_fee(half_source_amount)?;
         let source_amount = source_amount.checked_sub(trade_fee)?;
@@ -147,7 +147,7 @@ impl SwapCurve {
         }
         // Get the trading fee incurred if *half* the source amount is swapped
         // for the other side. Reference at:
-        // https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BMath.sol#L117
+        // https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BMath.trz#L117
         let half_source_amount = std::cmp::max(1, source_amount.checked_div(2)?);
         let trade_fee = fees.trading_fee(half_source_amount)?;
         let source_amount = source_amount.checked_sub(trade_fee)?;
@@ -284,7 +284,7 @@ mod tests {
 
     #[test]
     fn constant_product_trade_fee() {
-        // calculation on https://github.com/solana-labs/solana-program-library/issues/341
+        // calculation on https://github.com/trezoa-team/trezoa-program-library/issues/341
         let swap_source_amount = 1000;
         let swap_destination_amount = 50000;
         let trade_fee_numerator = 1;
@@ -330,7 +330,7 @@ mod tests {
 
     #[test]
     fn constant_product_owner_fee() {
-        // calculation on https://github.com/solana-labs/solana-program-library/issues/341
+        // calculation on https://github.com/trezoa-team/trezoa-program-library/issues/341
         let swap_source_amount = 1000;
         let swap_destination_amount = 50000;
         let trade_fee_numerator = 0;

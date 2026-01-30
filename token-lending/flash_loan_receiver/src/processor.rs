@@ -36,7 +36,7 @@ pub fn process_instruction(
     let amount = unpack_amount(rest)?;
 
     invoke(
-        &spl_token::instruction::transfer(
+        &tpl_token::instruction::transfer(
             spl_token_program_info.key,
             destination_liq_info.key,
             source_liq_info.key,

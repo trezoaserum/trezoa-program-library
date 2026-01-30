@@ -38,7 +38,7 @@ async fn test_success() {
 
     let sol_user_liquidity_account = create_and_mint_to_token_account(
         &mut banks_client,
-        spl_token::native_mint::id(),
+        tpl_token::native_mint::id(),
         None,
         &payer,
         user_accounts_owner.pubkey(),
@@ -47,13 +47,13 @@ async fn test_success() {
     .await;
 
     let sol_reserve = TestReserve::init(
-        "sol".to_owned(),
+        "trz".to_owned(),
         &mut banks_client,
         &lending_market,
         &sol_oracle,
         RESERVE_AMOUNT,
         TEST_RESERVE_CONFIG,
-        spl_token::native_mint::id(),
+        tpl_token::native_mint::id(),
         sol_user_liquidity_account,
         &payer,
         &user_accounts_owner,
@@ -163,7 +163,7 @@ async fn test_invalid_fees() {
 
     let sol_user_liquidity_account = create_and_mint_to_token_account(
         &mut banks_client,
-        spl_token::native_mint::id(),
+        tpl_token::native_mint::id(),
         None,
         &payer,
         user_accounts_owner.pubkey(),
@@ -182,13 +182,13 @@ async fn test_invalid_fees() {
 
         assert_eq!(
             TestReserve::init(
-                "sol".to_owned(),
+                "trz".to_owned(),
                 &mut banks_client,
                 &lending_market,
                 &sol_oracle,
                 RESERVE_AMOUNT,
                 config,
-                spl_token::native_mint::id(),
+                tpl_token::native_mint::id(),
                 sol_user_liquidity_account,
                 &payer,
                 &user_accounts_owner,
@@ -213,13 +213,13 @@ async fn test_invalid_fees() {
 
         assert_eq!(
             TestReserve::init(
-                "sol".to_owned(),
+                "trz".to_owned(),
                 &mut banks_client,
                 &lending_market,
                 &sol_oracle,
                 RESERVE_AMOUNT,
                 config,
-                spl_token::native_mint::id(),
+                tpl_token::native_mint::id(),
                 sol_user_liquidity_account,
                 &payer,
                 &user_accounts_owner,

@@ -9,7 +9,7 @@ use solana_sdk::{
     signature::{Keypair, Signer},
     transaction::Transaction,
 };
-use spl_token::instruction::approve;
+use tpl_token::instruction::approve;
 use spl_token_lending::{
     instruction::deposit_obligation_collateral, processor::process_instruction,
     state::INITIAL_COLLATERAL_RATIO,
@@ -44,7 +44,7 @@ async fn test_success() {
             user_liquidity_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
             liquidity_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
             liquidity_mint_decimals: 9,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             config: TEST_RESERVE_CONFIG,
             mark_fresh: true,
             ..AddReserveArgs::default()
@@ -70,7 +70,7 @@ async fn test_success() {
     let mut transaction = Transaction::new_with_payer(
         &[
             approve(
-                &spl_token::id(),
+                &tpl_token::id(),
                 &sol_test_reserve.user_collateral_pubkey,
                 &user_transfer_authority.pubkey(),
                 &user_accounts_owner.pubkey(),

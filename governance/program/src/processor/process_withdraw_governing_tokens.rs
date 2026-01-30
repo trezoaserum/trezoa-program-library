@@ -15,7 +15,7 @@ use crate::{
             get_token_owner_record_address_seeds, get_token_owner_record_data_for_seeds,
         },
     },
-    tools::spl_token::{get_spl_token_mint, transfer_spl_tokens_signed},
+    tools::tpl_token::{get_spl_token_mint, transfer_spl_tokens_signed},
 };
 
 /// Processes WithdrawGoverningTokens instruction

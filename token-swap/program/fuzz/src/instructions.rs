@@ -2,7 +2,7 @@ use {
     arbitrary::Arbitrary,
     honggfuzz::fuzz,
     spl_math::precise_number::PreciseNumber,
-    spl_token::error::TokenError,
+    tpl_token::error::TokenError,
     spl_token_swap::{
         curve::{
             base::{CurveType, SwapCurve},

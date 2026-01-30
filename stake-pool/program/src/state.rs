@@ -1,6 +1,6 @@
 //! State transition types
 
-use spl_token::state::{Account, AccountState};
+use tpl_token::state::{Account, AccountState};
 use {
     crate::{
         big_vec::BigVec, error::StakePoolError, stake_program::Lockup, MAX_WITHDRAWAL_FEE_INCREASE,
@@ -128,13 +128,13 @@ pub struct StakePool {
     /// the `deposit_authority`
     pub sol_deposit_authority: Option<Pubkey>,
 
-    /// Fee assessed on SOL deposits
+    /// Fee assessed on TRZ deposits
     pub sol_deposit_fee: Fee,
 
-    /// Fees paid out to referrers on referred SOL deposits.
-    /// Expressed as a percentage (0 - 100) of SOL deposit fees.
-    /// i.e. `sol_deposit_fee`% of SOL deposited is collected as deposit fees for every deposit
-    /// and `sol_referral_fee`% of the collected SOL deposit fees is paid out to the referrer
+    /// Fees paid out to referrers on referred TRZ deposits.
+    /// Expressed as a percentage (0 - 100) of TRZ deposit fees.
+    /// i.e. `sol_deposit_fee`% of TRZ deposited is collected as deposit fees for every deposit
+    /// and `sol_referral_fee`% of the collected TRZ deposit fees is paid out to the referrer
     pub sol_referral_fee: u8,
 }
 impl StakePool {
@@ -191,13 +191,13 @@ impl StakePool {
         .ok()
     }
 
-    /// calculate pool tokens to be deducted as SOL deposit fees
+    /// calculate pool tokens to be deducted as TRZ deposit fees
     #[inline]
     pub fn calc_pool_tokens_sol_deposit_fee(&self, pool_tokens_minted: u64) -> Option<u64> {
         u64::try_from(self.sol_deposit_fee.apply(pool_tokens_minted)?).ok()
     }
 
-    /// calculate pool tokens to be deducted from SOL deposit fees as referral fees
+    /// calculate pool tokens to be deducted from TRZ deposit fees as referral fees
     #[inline]
     pub fn calc_pool_tokens_sol_referral_fee(&self, sol_deposit_fee: u64) -> Option<u64> {
         u64::try_from(
@@ -320,7 +320,7 @@ impl StakePool {
                 return Err(StakePoolError::InvalidSolDepositAuthority.into());
             }
             if !sol_deposit_authority.is_signer {
-                msg!("SOL Deposit authority signature missing");
+                msg!("TRZ Deposit authority signature missing");
                 return Err(StakePoolError::SignatureMissing.into());
             }
         }
@@ -677,7 +677,7 @@ impl fmt::Display for Fee {
 /// The type of fees that can be set on the stake pool
 #[derive(Clone, Debug, PartialEq, BorshDeserialize, BorshSerialize, BorshSchema)]
 pub enum FeeType {
-    /// Referral fees for SOL deposits
+    /// Referral fees for TRZ deposits
     SolReferral(u8),
     /// Referral fees for stake deposits
     StakeReferral(u8),
@@ -685,7 +685,7 @@ pub enum FeeType {
     Epoch(Fee),
     /// Withdrawal fee
     Withdrawal(Fee),
-    /// Deposit fee for SOL deposits
+    /// Deposit fee for TRZ deposits
     SolDeposit(Fee),
     /// Deposit fee for stake deposits
     StakeDeposit(Fee),
@@ -952,7 +952,7 @@ mod test {
 
     #[test]
     fn specific_fee_calculation() {
-        // 10% of 10 SOL in rewards should be 1 SOL in fees
+        // 10% of 10 TRZ in rewards should be 1 TRZ in fees
         let fee = Fee {
             numerator: 1,
             denominator: 10,

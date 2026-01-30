@@ -6132,7 +6132,7 @@ mod tests {
         let account = Account::unpack_unchecked(&native_account.data).unwrap();
         assert_eq!(account.amount, lamports);
 
-        // transfer sol
+        // transfer trz
         let new_lamports = lamports + 50;
         native_account.lamports = account_minimum_balance() + new_lamports;
 
@@ -6145,7 +6145,7 @@ mod tests {
         let account = Account::unpack_unchecked(&native_account.data).unwrap();
         assert_eq!(account.amount, new_lamports);
 
-        // reduce sol
+        // reduce trz
         native_account.lamports -= 1;
 
         // fail sync

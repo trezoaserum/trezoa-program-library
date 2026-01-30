@@ -6,7 +6,7 @@ use {
         program::{invoke, invoke_signed},
         pubkey::Pubkey,
     },
-    spl_token::instruction::{
+    tpl_token::instruction::{
         approve_checked, burn, initialize_account, initialize_mint, mint_to, set_authority,
         transfer, AuthorityType,
     },

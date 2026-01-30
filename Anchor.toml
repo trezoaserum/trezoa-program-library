@@ -6,7 +6,7 @@ members = ["governance/program"]
 
 [provider]
 cluster = "mainnet"
-wallet = "~/.config/solana/id.json"
+wallet = "~/.config/trezoa/id.json"
 
 [programs.mainnet]
 spl_governance = "AVoAYTs36yB5izAaBkxRG67wL1AMwG3vo41hKtUSb8is"

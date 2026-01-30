@@ -1,9 +1,9 @@
 [package]
-name = "spl-binary-oracle-pair"
+name = "tpl-binary-oracle-pair"
 version = "0.1.0"
-description = "Solana Program Library Binary Oracle Pair"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Binary Oracle Pair"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 
@@ -13,16 +13,16 @@ test-bpf = []
 [dependencies]
 num-derive = "0.3"
 num-traits = "0.2"
-solana-program = "1.7.11"
-spl-token = { version = "3.2", path = "../../token/program", features = [ "no-entrypoint" ] }
+trezoa-program = "1.7.11"
+tpl-token = { version = "3.2", path = "../../token/program", features = [ "no-entrypoint" ] }
 thiserror = "1.0"
 uint = "0.9"
 arbitrary = { version = "0.4", features = ["derive"], optional = true }
 borsh = "0.9.1"
 
 [dev-dependencies]
-solana-program-test = "1.7.11"
-solana-sdk = "1.7.11"
+trezoa-program-test = "1.7.11"
+trezoa-sdk = "1.7.11"
 
 [lib]
 crate-type = ["cdylib", "lib"]

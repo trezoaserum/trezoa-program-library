@@ -113,7 +113,7 @@ pub enum StakePoolError {
     /// Provided stake deposit authority does not match the program's
     #[error("FeeIncreaseTooHigh")]
     InvalidStakeDepositAuthority,
-    /// Provided sol deposit authority does not match the program's
+    /// Provided trz deposit authority does not match the program's
     #[error("InvalidSolDepositAuthority")]
     InvalidSolDepositAuthority,
     /// Provided preferred validator is invalid

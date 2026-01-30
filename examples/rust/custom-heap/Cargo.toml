@@ -1,9 +1,9 @@
 [package]
-name = "spl-example-custom-heap"
+name = "tpl-example-custom-heap"
 version = "1.0.0"
-description = "Solana Program Library Custom Heap Example"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Custom Heap Example"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 publish = false
@@ -15,11 +15,11 @@ no-entrypoint = []
 test-bpf = []
 
 [dependencies]
-solana-program = "1.7.11"
+trezoa-program = "1.7.11"
 
 [dev-dependencies]
-solana-program-test = "1.7.11"
-solana-sdk = "1.7.11"
+trezoa-program-test = "1.7.11"
+trezoa-sdk = "1.7.11"
 
 [lib]
 crate-type = ["cdylib", "lib"]

@@ -22,7 +22,7 @@ use {
     spl_stake_pool::{
         error::StakePoolError, id, instruction, minimum_stake_lamports, stake_program, state,
     },
-    spl_token::error as token_error,
+    tpl_token::error as token_error,
 };
 
 async fn setup() -> (
@@ -234,7 +234,7 @@ async fn success() {
         pre_validator_stake_item.stake_lamports() + stake_lamports - stake_rent,
     );
 
-    // Check validator stake account actual SOL balance
+    // Check validator stake account actual TRZ balance
     let validator_stake_account = get_account(
         &mut context.banks_client,
         &validator_stake_account.stake_account,
@@ -429,7 +429,7 @@ async fn success_with_extra_stake_lamports() {
         pre_validator_stake_item.stake_lamports() + stake_lamports - stake_rent,
     );
 
-    // Check validator stake account actual SOL balance
+    // Check validator stake account actual TRZ balance
     let validator_stake_account = get_account(
         &mut context.banks_client,
         &validator_stake_account.stake_account,
@@ -486,7 +486,7 @@ async fn fail_with_wrong_stake_program_id() {
         AccountMeta::new_readonly(sysvar::clock::id(), false),
         AccountMeta::new_readonly(sysvar::rent::id(), false),
         AccountMeta::new_readonly(sysvar::stake_history::id(), false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
         AccountMeta::new_readonly(wrong_stake_program, false),
     ];
     let instruction = Instruction {
@@ -1101,7 +1101,7 @@ async fn success_with_referral_fee() {
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &referrer_token_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
         ),
         Some(&context.payer.pubkey()),
     );
@@ -1148,7 +1148,7 @@ async fn fail_with_invalid_referrer() {
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &invalid_token_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
         ),
         Some(&context.payer.pubkey()),
     );

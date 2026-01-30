@@ -10,7 +10,7 @@ import {
   SystemProgram,
   Transaction,
   BPF_LOADER_PROGRAM_ID,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 import {
   Token,
@@ -124,7 +124,7 @@ async function GetPrograms(connection: Connection): Promise<void> {
 
     programId = await loadProgram(
       connection,
-      '../../target/deploy/spl_token.so',
+      '../../target/deploy/tpl_token.so',
     );
     associatedProgramId = await loadProgram(
       connection,

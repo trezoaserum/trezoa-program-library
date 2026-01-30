@@ -25,8 +25,8 @@ use solana_program::{
     pubkey::Pubkey,
     sysvar::{clock::Clock, rent::Rent, Sysvar},
 };
-use spl_token::solana_program::instruction::AccountMeta;
-use spl_token::state::{Account, Mint};
+use tpl_token::solana_program::instruction::AccountMeta;
+use tpl_token::state::{Account, Mint};
 use std::convert::TryInto;
 
 /// Processes an instruction
@@ -1716,7 +1716,7 @@ fn assert_uninitialized<T: Pack + IsInitialized>(
     }
 }
 
-/// Unpacks a spl_token `Mint`.
+/// Unpacks a tpl_token `Mint`.
 fn unpack_mint(data: &[u8]) -> Result<Mint, LendingError> {
     Mint::unpack(data).map_err(|_| LendingError::InvalidTokenMint)
 }
@@ -1814,7 +1814,7 @@ fn get_pyth_price(pyth_price_info: &AccountInfo, clock: &Clock) -> Result<Decima
     Ok(market_price)
 }
 
-/// Issue a spl_token `InitializeAccount` instruction.
+/// Issue a tpl_token `InitializeAccount` instruction.
 #[inline(always)]
 fn spl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramResult {
     let TokenInitializeAccountParams {
@@ -1824,7 +1824,7 @@ fn spl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramRe
         rent,
         token_program,
     } = params;
-    let ix = spl_token::instruction::initialize_account(
+    let ix = tpl_token::instruction::initialize_account(
         token_program.key,
         account.key,
         mint.key,
@@ -1834,7 +1834,7 @@ fn spl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramRe
     result.map_err(|_| LendingError::TokenInitializeAccountFailed.into())
 }
 
-/// Issue a spl_token `InitializeMint` instruction.
+/// Issue a tpl_token `InitializeMint` instruction.
 #[inline(always)]
 fn spl_token_init_mint(params: TokenInitializeMintParams<'_, '_>) -> ProgramResult {
     let TokenInitializeMintParams {
@@ -1844,7 +1844,7 @@ fn spl_token_init_mint(params: TokenInitializeMintParams<'_, '_>) -> ProgramResu
         token_program,
         decimals,
     } = params;
-    let ix = spl_token::instruction::initialize_mint(
+    let ix = tpl_token::instruction::initialize_mint(
         token_program.key,
         mint.key,
         authority,
@@ -1869,7 +1869,7 @@ fn invoke_optionally_signed(
     }
 }
 
-/// Issue a spl_token `Transfer` instruction.
+/// Issue a tpl_token `Transfer` instruction.
 #[inline(always)]
 fn spl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
     let TokenTransferParams {
@@ -1881,7 +1881,7 @@ fn spl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
         authority_signer_seeds,
     } = params;
     let result = invoke_optionally_signed(
-        &spl_token::instruction::transfer(
+        &tpl_token::instruction::transfer(
             token_program.key,
             source.key,
             destination.key,
@@ -1895,7 +1895,7 @@ fn spl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
     result.map_err(|_| LendingError::TokenTransferFailed.into())
 }
 
-/// Issue a spl_token `MintTo` instruction.
+/// Issue a tpl_token `MintTo` instruction.
 fn spl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
     let TokenMintToParams {
         mint,
@@ -1906,7 +1906,7 @@ fn spl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
         authority_signer_seeds,
     } = params;
     let result = invoke_optionally_signed(
-        &spl_token::instruction::mint_to(
+        &tpl_token::instruction::mint_to(
             token_program.key,
             mint.key,
             destination.key,
@@ -1920,7 +1920,7 @@ fn spl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
     result.map_err(|_| LendingError::TokenMintToFailed.into())
 }
 
-/// Issue a spl_token `Burn` instruction.
+/// Issue a tpl_token `Burn` instruction.
 #[inline(always)]
 fn spl_token_burn(params: TokenBurnParams<'_, '_>) -> ProgramResult {
     let TokenBurnParams {
@@ -1932,7 +1932,7 @@ fn spl_token_burn(params: TokenBurnParams<'_, '_>) -> ProgramResult {
         authority_signer_seeds,
     } = params;
     let result = invoke_optionally_signed(
-        &spl_token::instruction::burn(
+        &tpl_token::instruction::burn(
             token_program.key,
             source.key,
             mint.key,

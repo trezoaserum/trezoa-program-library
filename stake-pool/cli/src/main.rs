@@ -202,10 +202,10 @@ fn command_create_pool(
         + 1;
     let mint_account_balance = config
         .rpc_client
-        .get_minimum_balance_for_rent_exemption(spl_token::state::Mint::LEN)?;
+        .get_minimum_balance_for_rent_exemption(tpl_token::state::Mint::LEN)?;
     let pool_fee_account_balance = config
         .rpc_client
-        .get_minimum_balance_for_rent_exemption(spl_token::state::Account::LEN)?;
+        .get_minimum_balance_for_rent_exemption(tpl_token::state::Account::LEN)?;
     let stake_pool_account_lamports = config
         .rpc_client
         .get_minimum_balance_for_rent_exemption(get_packed_len::<StakePool>())?;
@@ -220,7 +220,7 @@ fn command_create_pool(
         + stake_pool_account_lamports
         + validator_list_balance;
 
-    let default_decimals = spl_token::native_mint::DECIMALS;
+    let default_decimals = tpl_token::native_mint::DECIMALS;
 
     // Calculate withdraw authority used for minting pool tokens
     let (withdraw_authority, _) = find_withdraw_authority_program_address(
@@ -254,12 +254,12 @@ fn command_create_pool(
             &config.fee_payer.pubkey(),
             &mint_keypair.pubkey(),
             mint_account_balance,
-            spl_token::state::Mint::LEN as u64,
-            &spl_token::id(),
+            tpl_token::state::Mint::LEN as u64,
+            &tpl_token::id(),
         ),
         // Initialize pool token mint account
-        spl_token::instruction::initialize_mint(
-            &spl_token::id(),
+        tpl_token::instruction::initialize_mint(
+            &tpl_token::id(),
             &mint_keypair.pubkey(),
             &withdraw_authority,
             None,
@@ -307,7 +307,7 @@ fn command_create_pool(
                 &reserve_keypair.pubkey(),
                 &mint_keypair.pubkey(),
                 &pool_fee_account,
-                &spl_token::id(),
+                &tpl_token::id(),
                 stake_deposit_authority.as_ref().map(|x| x.pubkey()),
                 fee,
                 withdrawal_fee,
@@ -573,7 +573,7 @@ fn add_associated_token_account(
 
         let min_account_balance = config
             .rpc_client
-            .get_minimum_balance_for_rent_exemption(spl_token::state::Account::LEN)
+            .get_minimum_balance_for_rent_exemption(tpl_token::state::Account::LEN)
             .unwrap();
 
         instructions.push(create_associated_token_account(
@@ -677,7 +677,7 @@ fn command_deposit_stake(
             &stake_pool.manager_fee_account,
             &referrer_token_account,
             &stake_pool.pool_mint,
-            &spl_token::id(),
+            &tpl_token::id(),
         )
     } else {
         spl_stake_pool::instruction::deposit_stake(
@@ -693,7 +693,7 @@ fn command_deposit_stake(
             &stake_pool.manager_fee_account,
             &referrer_token_account,
             &stake_pool.pool_mint,
-            &spl_token::id(),
+            &tpl_token::id(),
         )
     };
 
@@ -734,7 +734,7 @@ fn command_deposit_sol(
     let from_balance = config.rpc_client.get_balance(&from_pubkey)?;
     if from_balance < amount {
         return Err(format!(
-            "Not enough SOL to deposit into pool: {}.\nMaximum deposit amount is {} SOL.",
+            "Not enough TRZ to deposit into pool: {}.\nMaximum deposit amount is {} TRZ.",
             Sol(amount),
             Sol(from_balance)
         )
@@ -745,7 +745,7 @@ fn command_deposit_sol(
 
     let mut instructions: Vec<Instruction> = vec![];
 
-    // ephemeral SOL account just to do the transfer
+    // ephemeral TRZ account just to do the transfer
     let user_sol_transfer = Keypair::new();
     let mut signers = vec![config.fee_payer.as_ref(), &user_sol_transfer];
     if let Some(keypair) = from.as_ref() {
@@ -754,7 +754,7 @@ fn command_deposit_sol(
 
     let mut total_rent_free_balances: u64 = 0;
 
-    // Create the ephemeral SOL account
+    // Create the ephemeral TRZ account
     instructions.push(system_instruction::transfer(
         &from_pubkey,
         &user_sol_transfer.pubkey(),
@@ -778,7 +778,7 @@ fn command_deposit_sol(
 
     let mut deposit_instructions = if let Some(deposit_authority) = config.depositor.as_ref() {
         let expected_sol_deposit_authority = stake_pool.sol_deposit_authority.ok_or_else(|| {
-            "SOL deposit authority specified in arguments but stake pool has none".to_string()
+            "TRZ deposit authority specified in arguments but stake pool has none".to_string()
         })?;
         signers.push(deposit_authority.as_ref());
         if deposit_authority.pubkey() != expected_sol_deposit_authority {
@@ -801,7 +801,7 @@ fn command_deposit_sol(
             &stake_pool.manager_fee_account,
             &referrer_token_account,
             &stake_pool.pool_mint,
-            &spl_token::id(),
+            &tpl_token::id(),
             amount,
         )
     } else {
@@ -815,7 +815,7 @@ fn command_deposit_sol(
             &stake_pool.manager_fee_account,
             &referrer_token_account,
             &stake_pool.pool_mint,
-            &spl_token::id(),
+            &tpl_token::id(),
             amount,
         )
     };
@@ -855,7 +855,7 @@ fn command_list(config: &Config, stake_pool_address: &Pubkey) -> CommandResult {
         println!("Manager: {}", stake_pool.manager);
         println!("Staker: {}", stake_pool.staker);
         println!("Depositor: {}", stake_pool.stake_deposit_authority);
-        println!("SOL Deposit Authority: {}", sol_deposit_authority);
+        println!("TRZ Deposit Authority: {}", sol_deposit_authority);
         println!("Withdraw Authority: {}", pool_withdraw_authority);
         println!("Pool Token Mint: {}", stake_pool.pool_mint);
         println!("Fee Account: {}", stake_pool.manager_fee_account);
@@ -902,19 +902,19 @@ fn command_list(config: &Config, stake_pool_address: &Pubkey) -> CommandResult {
     }
     if stake_pool.sol_deposit_fee.numerator > 0 && stake_pool.sol_deposit_fee.denominator > 0 {
         println!(
-            "SOL Deposit Fee: {} of deposit amount",
+            "TRZ Deposit Fee: {} of deposit amount",
             stake_pool.sol_deposit_fee
         );
     } else {
-        println!("SOL Deposit Fee: none");
+        println!("TRZ Deposit Fee: none");
     }
     if stake_pool.sol_referral_fee > 0 {
         println!(
-            "SOL Deposit Referral Fee: {}% of SOL Deposit Fee",
+            "TRZ Deposit Referral Fee: {}% of TRZ Deposit Fee",
             stake_pool.sol_referral_fee
         );
     } else {
-        println!("SOL Deposit Referral Fee: none");
+        println!("TRZ Deposit Referral Fee: none");
     }
     if stake_pool.stake_referral_fee > 0 {
         println!(
@@ -992,7 +992,7 @@ fn command_list(config: &Config, stake_pool_address: &Pubkey) -> CommandResult {
     );
     println!(
         "Total Pool Tokens: {}",
-        spl_token::amount_to_ui_amount(stake_pool.pool_token_supply, pool_mint.decimals)
+        tpl_token::amount_to_ui_amount(stake_pool.pool_token_supply, pool_mint.decimals)
     );
     println!(
         "Current Number of Validators: {}",
@@ -1125,7 +1125,7 @@ fn prepare_withdraw_accounts(
     if remaining_amount > 0 {
         return Err(format!(
             "No stake accounts found in this pool with enough balance to withdraw {} pool tokens.",
-            spl_token::amount_to_ui_amount(pool_amount, pool_mint.decimals)
+            tpl_token::amount_to_ui_amount(pool_amount, pool_mint.decimals)
         )
         .into());
     }
@@ -1148,7 +1148,7 @@ fn command_withdraw(
 
     let stake_pool = get_stake_pool(&config.rpc_client, stake_pool_address)?;
     let pool_mint = get_token_mint(&config.rpc_client, &stake_pool.pool_mint)?;
-    let pool_amount = spl_token::ui_amount_to_amount(pool_amount, pool_mint.decimals);
+    let pool_amount = tpl_token::ui_amount_to_amount(pool_amount, pool_mint.decimals);
 
     let pool_withdraw_authority =
         find_withdraw_authority_program_address(&spl_stake_pool::id(), stake_pool_address).0;
@@ -1170,8 +1170,8 @@ fn command_withdraw(
     if token_account.amount < pool_amount {
         return Err(format!(
             "Not enough token balance to withdraw {} pool tokens.\nMaximum withdraw amount is {} pool tokens.",
-            spl_token::amount_to_ui_amount(pool_amount, pool_mint.decimals),
-            spl_token::amount_to_ui_amount(token_account.amount, pool_mint.decimals)
+            tpl_token::amount_to_ui_amount(pool_amount, pool_mint.decimals),
+            tpl_token::amount_to_ui_amount(token_account.amount, pool_mint.decimals)
         )
         .into());
     }
@@ -1233,8 +1233,8 @@ fn command_withdraw(
 
     instructions.push(
         // Approve spending token
-        spl_token::instruction::approve(
-            &spl_token::id(),
+        tpl_token::instruction::approve(
+            &tpl_token::id(),
             &pool_token_account,
             &user_transfer_authority.pubkey(),
             &config.token_owner.pubkey(),
@@ -1256,7 +1256,7 @@ fn command_withdraw(
             println!(
                 "Withdrawing {}, or {} pool tokens, from stake account {}, delegated to {}",
                 Sol(sol_withdraw_amount),
-                spl_token::amount_to_ui_amount(withdraw_account.pool_amount, pool_mint.decimals),
+                tpl_token::amount_to_ui_amount(withdraw_account.pool_amount, pool_mint.decimals),
                 withdraw_account.stake_address,
                 vote_address,
             );
@@ -1264,7 +1264,7 @@ fn command_withdraw(
             println!(
                 "Withdrawing {}, or {} pool tokens, from stake account {}",
                 Sol(sol_withdraw_amount),
-                spl_token::amount_to_ui_amount(withdraw_account.pool_amount, pool_mint.decimals),
+                tpl_token::amount_to_ui_amount(withdraw_account.pool_amount, pool_mint.decimals),
                 withdraw_account.stake_address,
             );
         }
@@ -1294,7 +1294,7 @@ fn command_withdraw(
             &pool_token_account,
             &stake_pool.manager_fee_account,
             &stake_pool.pool_mint,
-            &spl_token::id(),
+            &tpl_token::id(),
             withdraw_account.pool_amount,
         ));
     }
@@ -1447,7 +1447,7 @@ fn command_list_all_pools(config: &Config) -> CommandResult {
 }
 
 fn main() {
-    solana_logger::setup_with_default("solana=info");
+    solana_logger::setup_with_default("trezoa=info");
 
     let matches = App::new(crate_name!())
         .about(crate_description!())
@@ -1721,7 +1721,7 @@ fn main() {
                     .validator(is_pubkey)
                     .value_name("ADDRESS")
                     .takes_value(true)
-                    .help("Stake account to receive SOL from the stake pool. Defaults to a new stake account."),
+                    .help("Stake account to receive TRZ from the stake pool. Defaults to a new stake account."),
             )
         )
         .subcommand(SubCommand::with_name("increase-validator-stake")
@@ -1750,7 +1750,7 @@ fn main() {
                     .validator(is_amount)
                     .value_name("AMOUNT")
                     .takes_value(true)
-                    .help("Amount in SOL to add to the validator stake account. Must be at least the rent-exempt amount for a stake plus 1 SOL for merging."),
+                    .help("Amount in TRZ to add to the validator stake account. Must be at least the rent-exempt amount for a stake plus 1 TRZ for merging."),
             )
         )
         .subcommand(SubCommand::with_name("decrease-validator-stake")
@@ -1779,7 +1779,7 @@ fn main() {
                     .validator(is_amount)
                     .value_name("AMOUNT")
                     .takes_value(true)
-                    .help("Amount in SOL to remove from the validator stake account. Must be at least the rent-exempt amount for a stake."),
+                    .help("Amount in TRZ to remove from the validator stake account. Must be at least the rent-exempt amount for a stake."),
             )
         )
         .subcommand(SubCommand::with_name("set-preferred-validator")
@@ -1861,8 +1861,8 @@ fn main() {
                           Defaults to the token receiver."),
             )
         )
-        .subcommand(SubCommand::with_name("deposit-sol")
-            .about("Deposit SOL into the stake pool in exchange for pool tokens")
+        .subcommand(SubCommand::with_name("deposit-trz")
+            .about("Deposit TRZ into the stake pool in exchange for pool tokens")
             .arg(
                 Arg::with_name("pool")
                     .index(1)
@@ -1877,7 +1877,7 @@ fn main() {
                     .validator(is_amount)
                     .value_name("AMOUNT")
                     .takes_value(true)
-                    .help("Amount in SOL to deposit into the stake pool reserve account."),
+                    .help("Amount in TRZ to deposit into the stake pool reserve account."),
             )
             .arg(
                 Arg::with_name("from")
@@ -1979,7 +1979,7 @@ fn main() {
                     .value_name("STAKE_ACCOUNT_ADDRESS")
                     .takes_value(true)
                     .requires("withdraw_from")
-                    .help("Stake account to receive SOL from the stake pool. Defaults to a new stake account."),
+                    .help("Stake account to receive TRZ from the stake pool. Defaults to a new stake account."),
             )
             .arg(
                 Arg::with_name("vote_account")
@@ -2069,7 +2069,7 @@ fn main() {
                 Arg::with_name("deposit_type")
                     .index(2)
                     .value_name("DEPOSIT_TYPE")
-                    .possible_values(&["stake", "sol"]) // DepositType enum
+                    .possible_values(&["stake", "trz"]) // DepositType enum
                     .takes_value(true)
                     .required(true)
                     .help("Deposit type to be updated."),
@@ -2080,7 +2080,7 @@ fn main() {
                     .validator(is_pubkey)
                     .value_name("AUTHORITY_ADDRESS")
                     .takes_value(true)
-                    .help("Public key for the new stake pool sol deposit authority."),
+                    .help("Public key for the new stake pool trz deposit authority."),
             )
             .arg(
                 Arg::with_name("unset")
@@ -2095,7 +2095,7 @@ fn main() {
             )
         )
         .subcommand(SubCommand::with_name("set-fee")
-            .about("Change the [epoch/withdraw/stake deposit/sol deposit] fee assessed by the stake pool. Must be signed by the manager.")
+            .about("Change the [epoch/withdraw/stake deposit/trz deposit] fee assessed by the stake pool. Must be signed by the manager.")
             .arg(
                 Arg::with_name("pool")
                     .index(1)
@@ -2108,7 +2108,7 @@ fn main() {
             .arg(Arg::with_name("fee_type")
                 .index(2)
                 .value_name("FEE_TYPE")
-                .possible_values(&["epoch", "stake-deposit", "sol-deposit", "withdrawal"]) // FeeType enum
+                .possible_values(&["epoch", "stake-deposit", "trz-deposit", "withdrawal"]) // FeeType enum
                 .takes_value(true)
                 .required(true)
                 .help("Fee type to be updated."),
@@ -2146,7 +2146,7 @@ fn main() {
             .arg(Arg::with_name("fee_type")
                 .index(2)
                 .value_name("FEE_TYPE")
-                .possible_values(&["stake", "sol"]) // FeeType enum, kind of
+                .possible_values(&["stake", "trz"]) // FeeType enum, kind of
                 .takes_value(true)
                 .required(true)
                 .help("Fee type to be updated."),
@@ -2325,7 +2325,7 @@ fn main() {
                 &referrer,
             )
         }
-        ("deposit-sol", Some(arg_matches)) => {
+        ("deposit-trz", Some(arg_matches)) => {
             let stake_pool_address = pubkey_of(arg_matches, "pool").unwrap();
             let token_receiver: Option<Pubkey> = pubkey_of(arg_matches, "token_receiver");
             let referrer: Option<Pubkey> = pubkey_of(arg_matches, "referrer");
@@ -2387,7 +2387,7 @@ fn main() {
             let stake_pool_address = pubkey_of(arg_matches, "pool").unwrap();
             let new_stake_deposit_authority = pubkey_of(arg_matches, "new_stake_deposit_authority");
             let deposit_type = match arg_matches.value_of("deposit_type").unwrap() {
-                "sol" => DepositType::Sol,
+                "trz" => DepositType::Sol,
                 "stake" => DepositType::Stake,
                 _ => unreachable!(),
             };
@@ -2412,7 +2412,7 @@ fn main() {
                 "stake-deposit" => {
                     command_set_fee(&config, &stake_pool_address, FeeType::StakeDeposit(new_fee))
                 }
-                "sol-deposit" => {
+                "trz-deposit" => {
                     command_set_fee(&config, &stake_pool_address, FeeType::SolDeposit(new_fee))
                 }
                 "withdrawal" => {
@@ -2428,7 +2428,7 @@ fn main() {
                 panic!("Invalid fee {}%. Fee needs to be in range [0-100]", fee);
             }
             let fee_type = match arg_matches.value_of("fee_type").unwrap() {
-                "sol" => FeeType::SolReferral(fee),
+                "trz" => FeeType::SolReferral(fee),
                 "stake" => FeeType::StakeReferral(fee),
                 _ => unreachable!(),
             };

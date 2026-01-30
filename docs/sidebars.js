@@ -1,7 +1,7 @@
 module.exports = {
   docs: {
     "Other Thing": [],
-    "Solana Program Library (SPL)": [
+    "Trezoa Program Library (TPL)": [
       "introduction",
       "token",
       "token-swap",

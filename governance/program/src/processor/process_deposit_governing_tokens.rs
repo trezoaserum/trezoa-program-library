@@ -21,7 +21,7 @@ use crate::{
     },
     tools::{
         account::create_and_serialize_account_signed,
-        spl_token::{
+        tpl_token::{
             get_spl_token_amount, get_spl_token_mint, get_spl_token_owner, transfer_spl_tokens,
         },
     },

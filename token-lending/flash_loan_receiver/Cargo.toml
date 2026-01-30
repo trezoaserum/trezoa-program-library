@@ -5,8 +5,8 @@ edition = "2018"
 
 [dependencies]
 arrayref = "0.3.6"
-solana-program = "1.7.11"
-spl-token = { version="3.2.0", features=["no-entrypoint"] }
+trezoa-program = "1.7.11"
+tpl-token = { version="3.2.0", features=["no-entrypoint"] }
 
 [lib]
 crate-type = ["cdylib", "lib"]

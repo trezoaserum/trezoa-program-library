@@ -14,7 +14,7 @@ use solana_sdk::{
     pubkey::Pubkey,
     sysvar::rent::{self, Rent},
 };
-use spl_token::{
+use tpl_token::{
     instruction::TokenInstruction,
     state::{Account, Mint},
 };
@@ -34,7 +34,7 @@ fn run_program(
     instruction_data: &[u8],
 ) -> u64 {
     let program_account = SolanaAccount {
-        data: load_program("../../target/deploy/spl_token.so"),
+        data: load_program("../../target/deploy/tpl_token.so"),
         ..SolanaAccount::default()
     };
     let loader_id = bpf_loader::id();

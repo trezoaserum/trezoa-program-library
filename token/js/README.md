@@ -14,14 +14,14 @@ First, make sure you've already deployed the associated-token-account program by
 $ cargo build-bpf
 ```
 
-Once that's complete, come back to the `token/program/js` folder and install the npm dependencies, including `@solana/web3.js`, by running:
+Once that's complete, come back to the `token/program/js` folder and install the npm dependencies, including `@trezoa/web3.js`, by running:
 ```bash
 $ npm install
 ```
 
 ### Select a Network
 
-The client connects to a local Solana cluster by default.
+The client connects to a local Trezoa cluster by default.
 
 To enable on-chain program logs, set the `RUST_LOG` environment variable:
 
@@ -29,14 +29,14 @@ To enable on-chain program logs, set the `RUST_LOG` environment variable:
 $ export RUST_LOG=solana_runtime::native_loader=trace,solana_runtime::system_instruction_processor=trace,solana_runtime::bank=debug,solana_bpf_loader=debug,solana_rbpf=debug
 ```
 
-To start a local Solana cluster run:
+To start a local Trezoa cluster run:
 ```bash
-$ solana-test-validator
+$ trezoa-test-validator
 ```
 
-Solana cluster logs are available with:
+Trezoa cluster logs are available with:
 ```bash
-$ solana --url http://127.0.0.1:8899/ logs
+$ trezoa --url http://127.0.0.1:8899/ logs
 ```
 
 ### Build the on-chain program
@@ -51,9 +51,9 @@ $ npm run build:program
 $ npm run start
 ```
 
-## Pointing to a public Solana cluster
+## Pointing to a public Trezoa cluster
 
-Solana maintains three public clusters:
+Trezoa maintains three public clusters:
 - `devnet` - Development cluster with airdrops enabled
 - `testnet` - Tour De Sol test cluster without airdrops enabled
 - `mainnet-beta` -  Main cluster

@@ -1,5 +1,5 @@
-const web3 = require('@solana/web3.js');
-const splToken = require('@solana/spl-token');
+const web3 = require('@trezoa/web3.js');
+const splToken = require('@trezoa/tpl-token');
 
 (async () => {
   // Connect to cluster
@@ -8,7 +8,7 @@ const splToken = require('@solana/spl-token');
     'confirmed',
   );
 
-  // Generate a new wallet keypair and airdrop SOL
+  // Generate a new wallet keypair and airdrop TRZ
   var fromWallet = web3.Keypair.generate();
   var fromAirdropSignature = await connection.requestAirdrop(
     fromWallet.publicKey,
@@ -30,12 +30,12 @@ const splToken = require('@solana/spl-token');
     splToken.TOKEN_PROGRAM_ID,
   );
 
-  // Get the token account of the fromWallet Solana address, if it does not exist, create it
+  // Get the token account of the fromWallet Trezoa address, if it does not exist, create it
   const fromTokenAccount = await mint.getOrCreateAssociatedAccountInfo(
     fromWallet.publicKey,
   );
 
-  //get the token account of the toWallet Solana address, if it does not exist, create it
+  //get the token account of the toWallet Trezoa address, if it does not exist, create it
   const toTokenAccount = await mint.getOrCreateAssociatedAccountInfo(
     toWallet.publicKey,
   );

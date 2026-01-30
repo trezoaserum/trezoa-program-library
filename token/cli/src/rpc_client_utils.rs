@@ -1,5 +1,5 @@
 // TODO: In v1.8 timeframe delete this module and use `send_and_confirm_messages_with_spinner()`
-//       from the Solana monorepo
+//       from the Trezoa monorepo
 use {
     solana_client::{
         rpc_client::RpcClient,
